@@ -21,3 +21,8 @@ function hello(name) {
 ```
 
 There is not much use for this exact thing, but it was made as a probe before trying injecting tracing scopes into things.
+
+## Useful resources:
+
+- https://ts-ast-viewer.com
+- https://github.com/microsoft/typescript/wiki/Using-the-Compiler-API
