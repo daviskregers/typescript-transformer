@@ -12,7 +12,10 @@ function hello(name: string) {
 And during compile time will inject a console.log into it:
 ```
 function hello(name) {
-    console.log("hello");
+    console.log({
+        name: "hello",
+        location: "/Users/user/projects/probe/typescript-transformers/main.ts:1"
+    });
     return `Hello, ${name}!`;
 }
 ```

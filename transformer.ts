@@ -9,6 +9,7 @@ export default function(program: ts.Program, pluginConfig: PluginConfig, { ts: t
             function visit(node: ts.Node): ts.Node {
 
                 if (ts.isFunctionDeclaration(node) && node.name) {
+                    const pos = sourceFile.getLineAndCharacterOfPosition(node.pos)
                     const logStatement = factory.createExpressionStatement(
                         factory.createCallExpression(
                             factory.createPropertyAccessExpression(
@@ -17,7 +18,16 @@ export default function(program: ts.Program, pluginConfig: PluginConfig, { ts: t
                             ),
                             undefined,
                             [
-                                factory.createStringLiteral(node.name.text)
+                                factory.createObjectLiteralExpression([
+                                    factory.createPropertyAssignment(
+                                        factory.createIdentifier('name'),
+                                        factory.createStringLiteral(node.name.text)
+                                    ),
+                                    factory.createPropertyAssignment(
+                                        factory.createIdentifier('location'),
+                                        factory.createStringLiteral(`${sourceFile.fileName}:${pos.line + 1}`)
+                                    ),
+                                ])
                             ]
                         ),
                     )
